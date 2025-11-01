@@ -1,15 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <title>Solid App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oraris Multispeciality Dental Clinic & Implant Centre</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for professional look -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom colors for a clean medical/dental theme */
+        :root {
+            --color-primary: #1e88e5; /* Bright Blue */
+            --color-secondary: #00bcd4; /* Teal */
+            --color-dark: #263238; /* Dark Navy/Slate */
+            --color-light: #f4f7f9; /* Off-White/Light Gray */
+        }
+        .text-primary { color: var(--color-primary); }
+        .bg-primary { background-color: var(--color-primary); }
+        .hover\:bg-primary-dark:hover { background-color: #1565c0; } /* Darker shade for hover */
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--color-dark);
+            background-color: white;
+        }
+        /* Custom card style for services and doctors */
+        .custom-card {
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased">
 
-    <script src="/src/index.tsx" type="module"></script>
-  </body>
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+            <a href="#home" class="flex items-center space-x-2">
+                <!-- Placeholder for Logo - Use the uploaded logo image here -->
+                <img class="h-8 w-auto" src="https://placehold.co/120x32/1e88e5/ffffff?text=ORARIS+LOGO" alt="Oraris Logo" onerror="this.onerror=null;this.src='https://placehold.co/120x32/1e88e5/ffffff?text=ORARIS+LOGO';">
+                <span class="text-xl font-bold text-primary hidden sm:inline">Dental Clinic</span>
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#services" class="text-gray-600 hover:text-primary transition duration-150 font-medium">Services</a>
+                <a href="#doctors" class="text-gray-600 hover:text-primary transition duration-150 font-medium">Our Team</a>
+                <a href="#contact" class="text-gray-600 hover:text-primary transition duration-150 font-medium">Contact & Hours</a>
+            </nav>
+            <a href="#contact" class="px-5 py-2 text-sm font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition duration-200 shadow-lg">
+                Book Appointment
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="home" class="relative overflow-hidden pt-16 pb-20 bg-light-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+                <div class="z-10">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 text-dark">
+                        Experience the <span class="text-primary">Best in Dental Care</span> & Implantology in Kolkata
+                    </h1>
+                    <p class="mt-4 text-xl text-gray-600 mb-8">
+                        A Multispeciality Dental Clinic & Implant Centre. <br class="hidden sm:inline"> "Let that beautiful smile remain with you forever."
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#services" class="px-8 py-3 text-lg font-semibold rounded-full bg-primary text-white hover:bg-primary-dark transition duration-200 text-center shadow-xl">
+                            Explore Our Treatments
+                        </a>
+                        <a href="tel:7003466109" class="px-8 py-3 text-lg font-semibold rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition duration-200 text-center">
+                            Call Now: 7003466109
+                        </a>
+                    </div>
+                </div>
+                <!-- Image Placeholder -->
+                <div class="mt-8 md:mt-0 relative flex justify-center">
+                    <img class="rounded-xl shadow-2xl h-96 w-full object-cover" src="https://placehold.co/600x400/b0e0e6/1e88e5?text=Advanced+Dental+Setup" alt="Modern Dental Clinic Interior">
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Services Overview -->
+        <section id="services" class="py-20 bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-bold text-dark mb-4">Our Specialities</h2>
+                <p class="text-xl text-gray-600 mb-12">Comprehensive care from routine checkups to advanced Implant Surgery.</p>
+
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Service 1: Implants -->
+                    <div class="custom-card p-6 bg-white rounded-xl text-center">
+                        <i data-lucide="tooth" class="w-10 h-10 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Dental Implantology</h3>
+                        <p class="text-gray-600 text-sm">Permanent solutions for missing teeth, specializing in implant-supported restorations.</p>
+                    </div>
+
+                    <!-- Service 2: General & Restorative -->
+                    <div class="custom-card p-6 bg-white rounded-xl text-center">
+                        <i data-lucide="user-plus" class="w-10 h-10 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">General Dentistry</h3>
+                        <p class="text-gray-600 text-sm">Routine check-ups, professional cleaning, fillings, and preventive care for the whole family.</p>
+                    </div>
+
+                    <!-- Service 3: Endodontics -->
+                    <div class="custom-card p-6 bg-white rounded-xl text-center">
+                        <i data-lucide="shield" class="w-10 h-10 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Root Canal Treatment (RCT)</h3>
+                        <p class="text-gray-600 text-sm">Painless treatment to save infected or damaged natural teeth from extraction.</p>
+                    </div>
+
+                    <!-- Service 4: Cosmetic -->
+                    <div class="custom-card p-6 bg-white rounded-xl text-center">
+                        <i data-lucide="zap" class="w-10 h-10 text-primary mx-auto mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Cosmetic Procedures</h3>
+                        <p class="text-gray-600 text-sm">Teeth whitening, smile design, veneers, and aesthetic restorations for a perfect smile.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Meet the Doctors (Trust Section) -->
+        <section id="doctors" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center text-dark mb-12">Meet Our Expert Team</h2>
+
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <!-- Doctor 1: Dr. Ritwick Mondal -->
+                    <div class="custom-card bg-white rounded-xl overflow-hidden shadow-lg p-6 flex flex-col items-center text-center border-t-4 border-primary">
+                        <!-- Image placeholder for Dr. Mondal - The uploaded image of Dr. Mondal can be used here -->
+                        <div class="w-36 h-36 rounded-full overflow-hidden mb-4 border-4 border-primary shadow-md">
+                            <img class="w-full h-full object-cover" src="https://placehold.co/144x144/a5d8ff/1e88e5?text=Dr.+Mondal" alt="Dr. Ritwick Mondal">
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">Dr. Ritwick Mondal</h3>
+                        <p class="text-primary font-semibold mb-3">Consultant Oral & Dental Surgeon</p>
+                        <p class="text-lg mb-2 text-gray-700">BDS(RUHS)</p>
+                        <ul class="text-sm text-gray-600 list-disc text-left space-y-1 mx-auto max-w-xs">
+                            <li>Former House Surgeon of **NRS Medical College & Hospital**</li>
+                            <li>Former House Surgeon of **Sagore Dutta Medical College & Hospital**</li>
+                            <li>Member of **Indian Dental Association**</li>
+                            <li>Registration No: **7346 A**</li>
+                        </ul>
+                    </div>
+
+                    <!-- Associate 1: Dr. Sk Salauddin Sultan -->
+                    <div class="custom-card bg-white rounded-xl overflow-hidden shadow-lg p-6 flex flex-col items-center text-center border-t-4 border-secondary">
+                        <div class="w-36 h-36 rounded-full overflow-hidden mb-4 border-4 border-secondary shadow-md">
+                            <i data-lucide="user-circle" class="w-full h-full text-secondary p-4"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">Dr. Sk Salauddin Sultan</h3>
+                        <p class="text-secondary font-semibold mb-3">Associate Dentist</p>
+                        <p class="text-sm text-gray-600">Dedicated to general and restorative dental excellence.</p>
+                    </div>
+
+                    <!-- Associate 2: Dr. Shouvik Mallick -->
+                    <div class="custom-card bg-white rounded-xl overflow-hidden shadow-lg p-6 flex flex-col items-center text-center border-t-4 border-secondary">
+                        <div class="w-36 h-36 rounded-full overflow-hidden mb-4 border-4 border-secondary shadow-md">
+                            <i data-lucide="user-circle" class="w-full h-full text-secondary p-4"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">Dr. Shouvik Mallick</h3>
+                        <p class="text-secondary font-semibold mb-3">Associate Dentist</p>
+                        <p class="text-sm text-gray-600">Focused on providing comfortable and compassionate care.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Contact & Hours Section -->
+        <section id="contact" class="py-20 bg-light-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h2 class="text-3xl font-bold text-dark mb-6">Connect With Us</h2>
+                    
+                    <div class="space-y-6">
+                        <!-- Location -->
+                        <div class="flex items-start space-x-4">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-primary mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Location</h3>
+                                <p class="text-gray-600">Panerara More, Thakurpukur, <br>Kolkata- 700063</p>
+                                <!-- Map Placeholder -->
+                                <div class="mt-4 h-48 w-full bg-gray-200 rounded-lg flex items-center justify-center text-sm text-gray-500">
+                                    [Map Placeholder: Searchable on Google Maps]
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start space-x-4">
+                            <i data-lucide="phone" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Appointment & Enquiry</h3>
+                                <a href="tel:7003466109" class="text-gray-600 hover:underline text-xl font-mono">7003466109</a>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start space-x-4">
+                            <i data-lucide="mail" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-semibold text-lg">Email Address</h3>
+                                <a href="mailto:orarisdentalclinic@gmail.com" class="text-gray-600 hover:underline">orarisdentalclinic@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinic Hours -->
+                <div class="p-8 bg-white rounded-xl shadow-lg">
+                    <h2 class="text-3xl font-bold text-primary mb-6">Clinic Timings</h2>
+                    
+                    <ul class="space-y-4 text-dark text-lg">
+                        <li class="flex justify-between border-b pb-2">
+                            <span class="font-semibold">Monday to Wednesday:</span>
+                            <span class="text-primary font-mono">5:30 PM - 9:00 PM</span>
+                        </li>
+                        <li class="flex justify-between border-b pb-2">
+                            <span class="font-semibold">Friday:</span>
+                            <span class="text-primary font-mono">5:30 PM - 9:00 PM</span>
+                        </li>
+                        <li class="flex justify-between border-b pb-2">
+                            <span class="font-semibold">Saturday & Sunday:</span>
+                            <span class="text-primary font-mono">10:00 AM - 1:00 PM</span>
+                        </li>
+                        <li class="flex justify-between bg-red-50 p-2 rounded-md">
+                            <span class="font-semibold text-red-600">Thursday:</span>
+                            <span class="text-red-600 font-mono">CLOSED</span>
+                        </li>
+                    </ul>
+
+                    <p class="mt-6 text-sm text-gray-500">
+                        *Appointments are highly recommended for all consultations.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; <span id="currentYear"></span> Oraris Multispeciality Dental Clinic & Implant Centre. All Rights Reserved.</p>
+            <p class="mt-2">Address: Panerara More, Thakurpukur, Kolkata- 700063 | Phone: 7003466109</p>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons and Year -->
+    <script>
+        lucide.createIcons();
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
 </html>
